@@ -1,0 +1,7 @@
+# Clés privées et secrets locaux (ne jamais commiter de secret réel)
+*.key
+cosign.key
+kubeconfig*
+*.pem
+.env
+*.local.yaml

@@ -1,0 +1,18 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: hello
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/Drs-S/test-kubernetes
+    targetRevision: HEAD
+    path: k8s-lab/00-bases
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: default
+  syncPolicy:
+    automated:
+      selfHeal: true      # corrige les écarts automatiquement
+      prune: true         # supprime les ressources supprimées du Git
